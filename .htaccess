@@ -1,0 +1,11 @@
+# ============================================================================
+# [PILAR 2: AUTHORIZATION] Konfigurasi Keamanan Direktori & Custom Error Apache
+# Catatan: Jika nama folder di htdocs bukan "simlab", sesuaikan "/simlab/" di bawah.
+# ============================================================================
+
+# 2.4.2 Mencegah user melihat daftar isi file di dalam folder (Directory Listing)
+Options -Indexes
+
+# 2.4.1 & 2.4.3 Halaman peringatan custom untuk Error 403 (Forbidden) dan 404 (Not Found)
+ErrorDocument 403 /simlab/error/403.php
+ErrorDocument 404 /simlab/error/404.php

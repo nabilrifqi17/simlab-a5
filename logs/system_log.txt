@@ -1,0 +1,579 @@
+====================================================
+SIMLAB SYSTEM LOG - PENCATATAN KEGIATAN PENUH USER
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:20:19
+IP      : ::1
+From    : -
+Url     : localhost/simlab/
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman katalog ketersediaan alat lab
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:20:57
+IP      : ::1
+From    : http://localhost/simlab/
+Url     : localhost/simlab/login.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:21:03
+IP      : ::1
+From    : http://localhost/simlab/login.php
+Url     : localhost/simlab/login.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:21:03
+IP      : ::1
+From    : http://localhost/simlab/login.php
+Url     : localhost/simlab/login.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGIN] Berhasil login ke dalam sistem SIMLAB
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:21:03
+IP      : ::1
+From    : http://localhost/simlab/login.php
+Url     : localhost/simlab/admin/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:23:02
+IP      : ::1
+From    : http://localhost/simlab/admin/index.php
+Url     : localhost/simlab/admin/logs.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:23:09
+IP      : ::1
+From    : http://localhost/simlab/admin/logs.php
+Url     : localhost/simlab/admin/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:23:09
+IP      : ::1
+From    : http://localhost/simlab/admin/index.php
+Url     : localhost/simlab/admin/users.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:23:22
+IP      : ::1
+From    : http://localhost/simlab/admin/users.php
+Url     : localhost/simlab/admin/aset.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:23:23
+IP      : ::1
+From    : http://localhost/simlab/admin/aset.php
+Url     : localhost/simlab/admin/logs.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:26:33
+IP      : ::1
+From    : http://localhost/simlab/admin/logs.php
+Url     : localhost/simlab/logout.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGOUT] Pengguna berhasil keluar (logout) dari sistem
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:26:33
+IP      : ::1
+From    : http://localhost/simlab/admin/logs.php
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:26:40
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:26:40
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [GAGAL_LOGIN] Gagal login (password salah ke-1 dari 3)
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:26:43
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:26:43
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [GAGAL_LOGIN] Gagal login (password salah ke-2 dari 3)
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:26:46
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:26:46
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [BLOKIR_LOGIN] Salah password 3 kali berturut-turut. Akun dikunci selama 60 detik.
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:26:46
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/error/bloklogin.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Dialihkan ke halaman tunggu blokir login 3x (bloklogin.php)
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:27:24
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/error/bloklogin.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Dialihkan ke halaman tunggu blokir login 3x (bloklogin.php)
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:29:49
+IP      : ::1
+From    : http://localhost/simlab/error/bloklogin.php
+Url     : localhost/simlab/login.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:30:14
+IP      : ::1
+From    : http://localhost/simlab/login.php
+Url     : localhost/simlab/login.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:30:14
+IP      : ::1
+From    : http://localhost/simlab/login.php
+Url     : localhost/simlab/login.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGIN] Berhasil login ke dalam sistem SIMLAB
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:30:14
+IP      : ::1
+From    : http://localhost/simlab/login.php
+Url     : localhost/simlab/manajer/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:32
+IP      : ::1
+From    : -
+Url     : localhost/simlab/admin/users.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:32
+IP      : ::1
+From    : -
+Url     : localhost/simlab/admin/users.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [AKSES_TERLARANG] Mencoba mengakses menu terlarang (403): /simlab/admin/users.php
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:32
+IP      : ::1
+From    : -
+Url     : localhost/simlab/error/403.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Menampilkan halaman peringatan Error 403 Forbidden
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:37
+IP      : ::1
+From    : http://localhost/simlab/error/403.php
+Url     : localhost/simlab/manajer/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:42
+IP      : ::1
+From    : -
+Url     : localhost/simlab/admin/users.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:42
+IP      : ::1
+From    : -
+Url     : localhost/simlab/admin/users.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [AKSES_TERLARANG] Mencoba mengakses menu terlarang (403): /simlab/admin/users.php
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:42
+IP      : ::1
+From    : -
+Url     : localhost/simlab/error/403.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Menampilkan halaman peringatan Error 403 Forbidden
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:31:47
+IP      : ::1
+From    : http://localhost/simlab/error/403.php
+Url     : localhost/simlab/manajer/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:32:16
+IP      : ::1
+From    : -
+Url     : localhost/simlab/includes/
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Menampilkan halaman peringatan Error 403 Forbidden
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:32:18
+IP      : ::1
+From    : http://localhost/simlab/includes/
+Url     : localhost/simlab/manajer/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:32:34
+IP      : ::1
+From    : -
+Url     : localhost/simlab/tes_ngawur
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Menampilkan halaman peringatan Error 404 Not Found (Dead Link)
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:32:38
+IP      : ::1
+From    : http://localhost/simlab/tes_ngawur
+Url     : localhost/simlab/manajer/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : manajer (manajer)
+Time    : 18-12-2026 / 20:33:12
+IP      : ::1
+From    : http://localhost/simlab/manajer/index.php
+Url     : localhost/simlab/logout.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGOUT] Pengguna berhasil keluar (logout) dari sistem
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:33:12
+IP      : ::1
+From    : http://localhost/simlab/manajer/index.php
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:33:28
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:33:29
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGIN] Berhasil login ke dalam sistem SIMLAB
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:33:29
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/operator/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:33:43
+IP      : ::1
+From    : http://localhost/simlab/operator/index.php
+Url     : localhost/simlab/operator/peminjaman.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:34:50
+IP      : ::1
+From    : http://localhost/simlab/operator/peminjaman.php
+Url     : localhost/simlab/operator/peminjaman.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:34:50
+IP      : ::1
+From    : http://localhost/simlab/operator/peminjaman.php
+Url     : localhost/simlab/operator/peminjaman.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [DENY_PINJAM] Peminjaman ditolak: alat 'Power Supply DC Programmable' berstatus RUSAK
+====================================================
+User    : operator (operator)
+Time    : 18-12-2026 / 20:35:07
+IP      : ::1
+From    : http://localhost/simlab/operator/peminjaman.php
+Url     : localhost/simlab/logout.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGOUT] Pengguna berhasil keluar (logout) dari sistem
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:35:07
+IP      : ::1
+From    : http://localhost/simlab/operator/peminjaman.php
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:35:21
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : staf_lama (operator)
+Time    : 18-12-2026 / 20:35:21
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [AKSES_DICABUT] Percobaan login ditolak karena hak akses akun telah dicabut (nonaktif)
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:36:13
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:36:13
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGIN] Berhasil login ke dalam sistem SIMLAB
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:36:13
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/admin/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:36:17
+IP      : ::1
+From    : http://localhost/simlab/admin/index.php
+Url     : localhost/simlab/lock.php?aksi=kunci
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [MANUAL_LOCK] Pengguna mengunci layar sistem secara manual
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:36:17
+IP      : ::1
+From    : http://localhost/simlab/admin/index.php
+Url     : localhost/simlab/lock.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Berada di layar terkunci (Lock Screen)
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:36:50
+IP      : ::1
+From    : -
+Url     : localhost/simlab/admin/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:36:50
+IP      : ::1
+From    : -
+Url     : localhost/simlab/lock.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Berada di layar terkunci (Lock Screen)
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:39:58
+IP      : ::1
+From    : http://localhost/simlab/lock.php
+Url     : localhost/simlab/lock.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Berada di layar terkunci (Lock Screen)
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:39:58
+IP      : ::1
+From    : http://localhost/simlab/lock.php
+Url     : localhost/simlab/lock.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [UNLOCK] Berhasil membuka kunci layar kembali
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:39:58
+IP      : ::1
+From    : http://localhost/simlab/lock.php
+Url     : localhost/simlab/admin/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:40:18
+IP      : ::1
+From    : http://localhost/simlab/admin/index.php
+Url     : localhost/simlab/admin/logs.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:40:18
+IP      : ::1
+From    : http://localhost/simlab/admin/logs.php
+Url     : localhost/simlab/admin/logs.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:41:21
+IP      : ::1
+From    : http://localhost/simlab/admin/logs.php
+Url     : localhost/simlab/logout.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGOUT] Pengguna berhasil keluar (logout) dari sistem
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:41:21
+IP      : ::1
+From    : http://localhost/simlab/admin/logs.php
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:41:26
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:41:26
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [GAGAL_LOGIN] Percobaan login dengan username tidak terdaftar: ' OR '1'='1 (ke-1)
+====================================================
+User    : guest (publik)
+Time    : 18-12-2026 / 20:41:54
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman login
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:41:54
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/login.php?pesan=logout
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [LOGIN] Berhasil login ke dalam sistem SIMLAB
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:41:54
+IP      : ::1
+From    : http://localhost/simlab/login.php?pesan=logout
+Url     : localhost/simlab/admin/index.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:42:14
+IP      : ::1
+From    : http://localhost/simlab/admin/index.php
+Url     : localhost/simlab/admin/aset.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:42:50
+IP      : ::1
+From    : http://localhost/simlab/admin/aset.php
+Url     : localhost/simlab/admin/aset.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:42:50
+IP      : ::1
+From    : http://localhost/simlab/admin/aset.php
+Url     : localhost/simlab/admin/aset.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [TAMBAH_ASET] Menambah alat lab baru: tes - <script>alert('hack')</script> (Stok: 1)
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:42:55
+IP      : ::1
+From    : http://localhost/simlab/admin/aset.php
+Url     : localhost/simlab/admin/aset.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : Membuka halaman internal
+====================================================
+User    : admin (admin)
+Time    : 18-12-2026 / 20:42:55
+IP      : ::1
+From    : http://localhost/simlab/admin/aset.php
+Url     : localhost/simlab/admin/aset.php
+Browser : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+Event   : [HAPUS_ASET] Menghapus data alat lab ID #6
+====================================================
