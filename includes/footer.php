@@ -10,5 +10,17 @@ if (!defined('AKSES_AMAN')) {
         <strong>SIMLAB</strong> &mdash; Sistem Informasi Inventaris &amp; Peminjaman Alat Laboratorium (Implementasi 5 Pilar Keamanan Informasi A5)
     </div>
 </footer>
+<script>
+// Handler konfirmasi form yang aman dari XSS (membaca data-confirm-msg, bukan string JS inline)
+document.addEventListener('submit', function(ev) {
+    var form = ev.target;
+    if (form && form.getAttribute) {
+        var pesan = form.getAttribute('data-confirm-msg');
+        if (pesan && !window.confirm(pesan)) {
+            ev.preventDefault();
+        }
+    }
+});
+</script>
 </body>
 </html>

@@ -59,7 +59,17 @@ function cek_akses($koneksi, $role_diizinkan = []) {
     // Perbarui waktu aktivitas terakhir
     $_SESSION['last_activity'] = $waktu_sekarang;
 
-    // 4. [PILAR 3: ACCESS CONTROL - 3.5.2 PEMBATASAN JAM KERJA OPERATOR]
+    // 4. [PILAR 2: AUTHORIZATION - 2.4.1 PEMBATASAN AKSES MENU PENGGUNA]
+    // Dicek sebelum pembatasan jam kerja agar pelanggaran lintas role selalu tercatat sebagai 403
+    if (!empty($role_diizinkan) && !in_array($_SESSION['role'], $role_diizinkan, true)) {
+        $halaman_diminta = $_SERVER['REQUEST_URI'] ?? '';
+        catat_log_db($koneksi, 'AKSES_TERLARANG', 'Mencoba mengakses menu terlarang (403): ' . $halaman_diminta);
+        // Redirect 302 ke halaman error/403.php (yang mengembalikan status HTTP 403)
+        header('Location: ' . BASE_URL . '/error/403.php', true, 302);
+        exit;
+    }
+
+    // 5. [PILAR 3: ACCESS CONTROL - 3.5.2 PEMBATASAN JAM KERJA OPERATOR]
     if ($_SESSION['role'] === 'operator') {
         $jam_sekarang = (int)date('G'); // Format 0 s/d 23 WIB
         if ($jam_sekarang < JAM_BUKA_OPERATOR || $jam_sekarang >= JAM_TUTUP_OPERATOR) {
@@ -67,14 +77,5 @@ function cek_akses($koneksi, $role_diizinkan = []) {
             header('Location: ' . BASE_URL . '/error/waktukerja.php');
             exit;
         }
-    }
-
-    // 5. [PILAR 2: AUTHORIZATION - 2.4.1 PEMBATASAN AKSES MENU PENGGUNA]
-    if (!empty($role_diizinkan) && !in_array($_SESSION['role'], $role_diizinkan, true)) {
-        $halaman_diminta = $_SERVER['REQUEST_URI'] ?? '';
-        catat_log_db($koneksi, 'AKSES_TERLARANG', 'Mencoba mengakses menu terlarang (403): ' . $halaman_diminta);
-        http_response_code(403);
-        header('Location: ' . BASE_URL . '/error/403.php');
-        exit;
     }
 }

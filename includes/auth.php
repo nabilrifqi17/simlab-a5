@@ -6,6 +6,26 @@ if (!defined('AKSES_AMAN')) {
 
 require_once __DIR__ . '/logger.php';
 
+// Helper CSRF Token (melindungi semua form POST dari Cross-Site Request Forgery)
+function csrf_token() {
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function csrf_field() {
+    return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
+}
+
+function verifikasi_csrf($token = null) {
+    $input = $token ?? ($_POST['csrf_token'] ?? '');
+    if (empty($_SESSION['csrf_token']) || !is_string($input) || !hash_equals($_SESSION['csrf_token'], $input)) {
+        return false;
+    }
+    return true;
+}
+
 // Helper untuk mendapatkan URL beranda sesuai jabatan user
 function url_beranda_role($role) {
     if ($role === 'admin') {
@@ -143,6 +163,8 @@ function proses_login($koneksi, $username, $password) {
         $_SESSION['terkunci_sampai_ts'] = $ts_kunci;
         $_SESSION['terkunci_username']  = $username;
         $_SESSION['gagal_umum']         = 0;
+
+        catat_log_db($koneksi, 'BLOKIR_LOGIN', 'Percobaan login username tak terdaftar ' . MAX_GAGAL_LOGIN . ' kali berturut-turut: ' . substr($username, 0, 40) . '. Sesi diblokir ' . DURASI_BLOKIR_DETIK . ' detik.', 'guest', 'publik', null);
 
         header('Location: ' . BASE_URL . '/error/bloklogin.php');
         exit;

@@ -33,14 +33,20 @@ function catat_log_db($koneksi, $aksi, $deskripsi, $override_username = null, $o
     catat_log_file("[$aksi] $deskripsi", $username, $role);
 }
 
+function bersihkan_baris_log($nilai, $batas = 500) {
+    $teks = str_replace(["\r", "\n"], ' ', (string)($nilai ?? ''));
+    return substr($teks, 0, $batas);
+}
+
 // 4.1.2 Log Kegiatan Penuh User ke dalam file logs/system_log.txt
 function catat_log_file($catatan = 'Akses Halaman', $override_username = null, $override_role = null) {
-    $ip        = ambil_ip_user();
-    $referrer  = $_SERVER['HTTP_REFERER'] ?? '-';
-    $url       = ($_SERVER['SERVER_NAME'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? '');
-    $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
-    $user      = $override_username ?? ($_SESSION['username'] ?? 'guest');
-    $role      = $override_role ?? ($_SESSION['role'] ?? 'publik');
+    $ip        = bersihkan_baris_log(ambil_ip_user(), 45);
+    $referrer  = bersihkan_baris_log($_SERVER['HTTP_REFERER'] ?? '-');
+    $url       = bersihkan_baris_log(($_SERVER['SERVER_NAME'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? ''));
+    $userAgent = bersihkan_baris_log($_SERVER['HTTP_USER_AGENT'] ?? 'Unknown');
+    $user      = bersihkan_baris_log($override_username ?? ($_SESSION['username'] ?? 'guest'), 60);
+    $role      = bersihkan_baris_log($override_role ?? ($_SESSION['role'] ?? 'publik'), 30);
+    $catatan   = bersihkan_baris_log($catatan, 500);
     $waktu     = date('d-m-Y / H:i:s');
 
     $baris_log  = "User    : " . $user . " (" . $role . ")" . PHP_EOL;

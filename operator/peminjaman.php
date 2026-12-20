@@ -14,7 +14,12 @@ $pesan_error  = '';
 // Menampilkan penerapan nyata [PILAR 3: ACCESS CONTROL - 3.2 DENYING ACCESS]
 // ============================================================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $jenis_aksi = $_POST['jenis_aksi'] ?? '';
+    if (!verifikasi_csrf()) {
+        $pesan_error = 'Token keamanan (CSRF) tidak valid. Silakan muat ulang halaman dan coba lagi.';
+        $jenis_aksi  = '';
+    } else {
+        $jenis_aksi = $_POST['jenis_aksi'] ?? '';
+    }
 
     // A. Input Peminjaman Alat Baru
     if ($jenis_aksi === 'pinjam') {
@@ -93,17 +98,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             mysqli_begin_transaction($koneksi);
 
-            $stmt_u1 = mysqli_prepare($koneksi, "UPDATE peminjaman SET status = 'Dikembalikan', tgl_kembali = NOW() WHERE id = ?");
+            $stmt_u1 = mysqli_prepare($koneksi, "UPDATE peminjaman SET status = 'Dikembalikan', tgl_kembali = NOW() WHERE id = ? AND status = 'Dipinjam'");
             mysqli_stmt_bind_param($stmt_u1, "i", $id_pinjam);
-            $ok1 = mysqli_stmt_execute($stmt_u1);
+            $ok1 = mysqli_stmt_execute($stmt_u1) && (mysqli_stmt_affected_rows($stmt_u1) === 1);
             mysqli_stmt_close($stmt_u1);
 
-            $jml_kembali = (int)$trx['jumlah'];
-            $id_aset_k   = (int)$trx['aset_id'];
-            $stmt_u2     = mysqli_prepare($koneksi, "UPDATE aset SET stok = stok + ? WHERE id = ?");
-            mysqli_stmt_bind_param($stmt_u2, "ii", $jml_kembali, $id_aset_k);
-            $ok2 = mysqli_stmt_execute($stmt_u2);
-            mysqli_stmt_close($stmt_u2);
+            if ($ok1) {
+                $jml_kembali = (int)$trx['jumlah'];
+                $id_aset_k   = (int)$trx['aset_id'];
+                $stmt_u2     = mysqli_prepare($koneksi, "UPDATE aset SET stok = stok + ? WHERE id = ?");
+                mysqli_stmt_bind_param($stmt_u2, "ii", $jml_kembali, $id_aset_k);
+                $ok2 = mysqli_stmt_execute($stmt_u2) && (mysqli_stmt_affected_rows($stmt_u2) === 1);
+                mysqli_stmt_close($stmt_u2);
+            } else {
+                $ok2 = false;
+            }
 
             if ($ok1 && $ok2) {
                 mysqli_commit($koneksi);
@@ -143,6 +152,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
             <div class="card-header">Form Peminjaman Alat Baru</div>
             <div class="card-body">
                 <form method="POST" action="">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="jenis_aksi" value="pinjam">
 
                     <div class="mb-3">
@@ -232,10 +242,11 @@ require_once dirname(__DIR__) . '/includes/header.php';
                                         </td>
                                         <td>
                                             <?php if ($r['status'] === 'Dipinjam'): ?>
-                                                <form method="POST" action="">
+                                                <form method="POST" action="" data-confirm-msg="Konfirmasi pengembalian alat ini?">
+                                                    <?= csrf_field() ?>
                                                     <input type="hidden" name="jenis_aksi" value="kembalikan">
                                                     <input type="hidden" name="id_pinjam" value="<?= (int)$r['id'] ?>">
-                                                    <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Konfirmasi pengembalian alat ini?');">
+                                                    <button type="submit" class="btn btn-sm btn-success">
                                                         Kembalikan
                                                     </button>
                                                 </form>

@@ -23,8 +23,14 @@ define('IDLE_TIMEOUT_DETIK', 1800);    // Default: 1800 detik (30 menit). Ganti 
 define('JAM_BUKA_OPERATOR', 7);        // Buka mulai pukul 07:00 WIB
 define('JAM_TUTUP_OPERATOR', 22);      // Tutup pada pukul 22:00 WIB
 
-// Deteksi otomatis Base URL folder di dalam htdocs (misal: "/simlab")
-$doc_root  = str_replace('\\', '/', rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/\\'));
-$app_root  = str_replace('\\', '/', dirname(__DIR__));
-$auto_base = ($doc_root !== '') ? str_replace($doc_root, '', $app_root) : '/simlab';
-define('BASE_URL', ($auto_base !== '' && $auto_base[0] === '/') ? $auto_base : '/simlab');
+// Deteksi otomatis Base URL folder di dalam htdocs (case-insensitive untuk Windows)
+$doc_root = rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+$app_root = rtrim(str_replace('\\', '/', dirname(__DIR__)), '/');
+if ($doc_root !== '' && strcasecmp($app_root, $doc_root) === 0) {
+    $auto_base = '';
+} elseif ($doc_root !== '' && strncasecmp($app_root, $doc_root . '/', strlen($doc_root) + 1) === 0) {
+    $auto_base = substr($app_root, strlen($doc_root));
+} else {
+    $auto_base = '/simlab';
+}
+define('BASE_URL', $auto_base);

@@ -9,3 +9,21 @@ Options -Indexes
 # 2.4.1 & 2.4.3 Halaman peringatan custom untuk Error 403 (Forbidden) dan 404 (Not Found)
 ErrorDocument 403 /simlab/error/403.php
 ErrorDocument 404 /simlab/error/404.php
+
+# [HARDENING] Blokir akses langsung dari browser ke file database, dokumentasi, dan log
+<FilesMatch "\.(sql|md|log|txt|ini|bak)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# [HARDENING] Security Headers dasar (aktif jika mod_headers tersedia di Apache)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

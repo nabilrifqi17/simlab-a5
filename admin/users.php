@@ -13,7 +13,12 @@ $pesan_error  = '';
 // 1. PROSES POST: Tambah User, Edit User, Revoking Access, & Reset Blokir Login
 // ============================================================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $jenis_aksi = $_POST['jenis_aksi'] ?? '';
+    if (!verifikasi_csrf()) {
+        $pesan_error = 'Token keamanan (CSRF) tidak valid. Silakan muat ulang halaman dan coba lagi.';
+        $jenis_aksi  = '';
+    } else {
+        $jenis_aksi = $_POST['jenis_aksi'] ?? '';
+    }
 
     // A. Tambah Pengguna Baru (Password di-hash menggunakan Bcrypt)
     if ($jenis_aksi === 'tambah') {
@@ -83,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $stmt = mysqli_prepare($koneksi, "UPDATE users SET is_active = ? WHERE id = ?");
             mysqli_stmt_bind_param($stmt, "ii", $status_baru, $id_target);
-            if (mysqli_stmt_execute($stmt)) {
+            if (mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) > 0) {
                 $label_aksi = ($status_baru === 0) ? 'REVOKE_USER' : 'AKTIFKAN_USER';
                 $ket_aksi   = ($status_baru === 0)
                     ? "Mencabut hak akses (menonaktifkan) akun pengguna ID #$id_target"
@@ -92,6 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pesan_sukses = ($status_baru === 0)
                     ? 'Hak akses pengguna berhasil dicabut (Revoking Access). Pengguna tersebut tidak dapat lagi mengakses sistem.'
                     : 'Hak akses pengguna berhasil diaktifkan kembali.';
+            } else {
+                $pesan_error = 'Tidak ada perubahan status (akun tidak ditemukan atau sudah berstatus sama).';
             }
             mysqli_stmt_close($stmt);
         }
@@ -102,9 +109,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id_target = (int)($_POST['id_user'] ?? 0);
         $stmt = mysqli_prepare($koneksi, "UPDATE users SET gagal_login = 0, terkunci_sampai = NULL WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "i", $id_target);
-        if (mysqli_stmt_execute($stmt)) {
+        if (mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) > 0) {
             catat_log_db($koneksi, 'RESET_BLOKIR', "Mereset status blokir gagal login pada user ID #$id_target");
             $pesan_sukses = 'Hitungan gagal login dan blokir akun berhasil direset.';
+        } else {
+            $pesan_error = 'Akun tidak ditemukan atau tidak sedang dalam kondisi terblokir.';
         }
         mysqli_stmt_close($stmt);
     }
@@ -146,6 +155,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
             </div>
             <div class="card-body">
                 <form method="POST" action="<?= e(BASE_URL) ?>/admin/users.php">
+                    <?= csrf_field() ?>
                     <?php if ($user_edit): ?>
                         <input type="hidden" name="jenis_aksi" value="update">
                         <input type="hidden" name="id_user" value="<?= (int)$user_edit['id'] ?>">
@@ -238,25 +248,32 @@ require_once dirname(__DIR__) . '/includes/header.php';
                                             <a href="<?= e(BASE_URL) ?>/admin/users.php?edit=<?= (int)$u['id'] ?>" class="btn btn-sm btn-secondary">Edit</a>
 
                                             <?php if ((int)$u['id'] !== (int)$_SESSION['user_id']): ?>
-                                                <form method="POST" action="" style="display:inline;">
-                                                    <input type="hidden" name="jenis_aksi" value="toggle_akses">
-                                                    <input type="hidden" name="id_user" value="<?= (int)$u['id'] ?>">
-                                                    <?php if ((int)$u['is_active'] === 1): ?>
+                                                <?php if ((int)$u['is_active'] === 1): ?>
+                                                    <form method="POST" action="" style="display:inline;" data-confirm-msg="<?= e('Cabut hak akses (nonaktifkan) akun ' . $u['username'] . '?') ?>">
+                                                        <?= csrf_field() ?>
+                                                        <input type="hidden" name="jenis_aksi" value="toggle_akses">
+                                                        <input type="hidden" name="id_user" value="<?= (int)$u['id'] ?>">
                                                         <input type="hidden" name="status_baru" value="0">
-                                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Cabut hak akses (nonaktifkan) akun <?= e($u['username']) ?>?');">
+                                                        <button type="submit" class="btn btn-sm btn-danger">
                                                             Cabut Akses
                                                         </button>
-                                                    <?php else: ?>
+                                                    </form>
+                                                <?php else: ?>
+                                                    <form method="POST" action="" style="display:inline;">
+                                                        <?= csrf_field() ?>
+                                                        <input type="hidden" name="jenis_aksi" value="toggle_akses">
+                                                        <input type="hidden" name="id_user" value="<?= (int)$u['id'] ?>">
                                                         <input type="hidden" name="status_baru" value="1">
                                                         <button type="submit" class="btn btn-sm btn-success">
                                                             Aktifkan
                                                         </button>
-                                                    <?php endif; ?>
-                                                </form>
+                                                    </form>
+                                                <?php endif; ?>
                                             <?php endif; ?>
 
                                             <?php if ((int)$u['gagal_login'] > 0 || $sedang_terkunci): ?>
                                                 <form method="POST" action="" style="display:inline;">
+                                                    <?= csrf_field() ?>
                                                     <input type="hidden" name="jenis_aksi" value="reset_blokir">
                                                     <input type="hidden" name="id_user" value="<?= (int)$u['id'] ?>">
                                                     <button type="submit" class="btn btn-sm btn-warning">Reset Blokir</button>

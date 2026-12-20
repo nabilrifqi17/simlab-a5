@@ -7,8 +7,15 @@ if (!defined('AKSES_AMAN')) {
 // Set zona waktu WIB agar jam log dan jam kerja Operator akurat
 date_default_timezone_set('Asia/Jakarta');
 
-// Jalankan session PHP jika belum aktif
+// Konfigurasi keamanan cookie session sebelum session_start()
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
     session_start();
 }
 

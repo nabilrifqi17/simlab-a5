@@ -54,10 +54,14 @@ $label_role = [
             <span class="badge bg-info" style="font-size:0.78rem;">
                 <?= e($label_role[$role_aktif] ?? strtoupper($role_aktif)) ?>: <?= e($nama_aktif) ?>
             </span>
-            <!-- [PILAR 3: ACCESS CONTROL - 3.5.1 TOMBOL LOCK MANUAL] -->
-            <a href="<?= e(BASE_URL) ?>/lock.php?aksi=kunci" class="btn btn-sm btn-warning" title="Kunci layar sementara">
-                Kunci Layar
-            </a>
+            <!-- [PILAR 3: ACCESS CONTROL - 3.5.1 TOMBOL LOCK MANUAL (POST + CSRF)] -->
+            <form method="POST" action="<?= e(BASE_URL) ?>/lock.php" style="display:inline;margin:0;">
+                <?= csrf_field() ?>
+                <input type="hidden" name="aksi" value="kunci">
+                <button type="submit" class="btn btn-sm btn-warning" title="Kunci layar sementara">
+                    Kunci Layar
+                </button>
+            </form>
             <a href="<?= e(BASE_URL) ?>/logout.php" class="btn btn-sm btn-danger" onclick="return confirm('Yakin ingin keluar dari sistem?');">
                 Log Out
             </a>

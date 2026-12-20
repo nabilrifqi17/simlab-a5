@@ -28,18 +28,22 @@ if (isset($_GET['pesan'])) {
 
 // Proses saat tombol Login ditekan
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = $_POST['username'] ?? '';
-    $password = $_POST['password'] ?? '';
-
-    if (trim($username) === '' || $password === '') {
-        $pesan_error = 'Username dan Password wajib diisi!';
+    if (!verifikasi_csrf()) {
+        $pesan_error = 'Sesi formulir tidak valid atau kedaluwarsa. Silakan muat ulang halaman dan coba lagi.';
     } else {
-        $hasil_login = proses_login($koneksi, $username, $password);
-        if ($hasil_login['sukses']) {
-            header('Location: ' . $hasil_login['redirect']);
-            exit;
+        $username = $_POST['username'] ?? '';
+        $password = $_POST['password'] ?? '';
+
+        if (trim($username) === '' || $password === '') {
+            $pesan_error = 'Username dan Password wajib diisi!';
         } else {
-            $pesan_error = $hasil_login['pesan'];
+            $hasil_login = proses_login($koneksi, $username, $password);
+            if ($hasil_login['sukses']) {
+                header('Location: ' . $hasil_login['redirect']);
+                exit;
+            } else {
+                $pesan_error = $hasil_login['pesan'];
+            }
         }
     }
 }
@@ -74,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form method="POST" action="">
+                <?= csrf_field() ?>
                 <div class="mb-3">
                     <label class="form-label">Username</label>
                     <input type="text" name="username" class="form-control" placeholder="Masukkan username" value="<?= e($_POST['username'] ?? '') ?>" required autofocus>

@@ -13,7 +13,12 @@ $pesan_error  = '';
 // PROSES CRUD INVENTARIS ALAT LAB (Semua memakai mysqli_prepare - Anti SQLi)
 // ============================================================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $jenis_aksi = $_POST['jenis_aksi'] ?? '';
+    if (!verifikasi_csrf()) {
+        $pesan_error = 'Token keamanan (CSRF) tidak valid. Silakan muat ulang halaman dan coba lagi.';
+        $jenis_aksi  = '';
+    } else {
+        $jenis_aksi = $_POST['jenis_aksi'] ?? '';
+    }
 
     if ($jenis_aksi === 'tambah' || $jenis_aksi === 'update') {
         $kode_aset  = trim($_POST['kode_aset'] ?? '');
@@ -67,9 +72,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $stmt_del = mysqli_prepare($koneksi, "DELETE FROM aset WHERE id = ?");
             mysqli_stmt_bind_param($stmt_del, "i", $id_hapus);
-            if (mysqli_stmt_execute($stmt_del)) {
+            if (mysqli_stmt_execute($stmt_del) && mysqli_stmt_affected_rows($stmt_del) === 1) {
                 catat_log_db($koneksi, 'HAPUS_ASET', "Menghapus data alat lab ID #$id_hapus");
                 $pesan_sukses = 'Data alat laboratorium berhasil dihapus.';
+            } else {
+                $pesan_error = 'Data alat tidak ditemukan atau gagal dihapus.';
             }
             mysqli_stmt_close($stmt_del);
         }
@@ -111,6 +118,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
             </div>
             <div class="card-body">
                 <form method="POST" action="<?= e(BASE_URL) ?>/admin/aset.php">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="jenis_aksi" value="<?= $aset_edit ? 'update' : 'tambah' ?>">
                     <?php if ($aset_edit): ?>
                         <input type="hidden" name="id_aset" value="<?= (int)$aset_edit['id'] ?>">
@@ -196,10 +204,11 @@ require_once dirname(__DIR__) . '/includes/header.php';
                                     <td>
                                         <div style="display:flex;gap:6px;">
                                             <a href="<?= e(BASE_URL) ?>/admin/aset.php?edit=<?= (int)$a['id'] ?>" class="btn btn-sm btn-secondary">Edit</a>
-                                            <form method="POST" action="" style="display:inline;">
+                                            <form method="POST" action="" style="display:inline;" data-confirm-msg="<?= e('Hapus alat ' . $a['nama_aset'] . '?') ?>">
+                                                <?= csrf_field() ?>
                                                 <input type="hidden" name="jenis_aksi" value="hapus">
                                                 <input type="hidden" name="id_aset" value="<?= (int)$a['id'] ?>">
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus alat <?= e($a['nama_aset']) ?>?');">Hapus</button>
+                                                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                                             </form>
                                         </div>
                                     </td>
